@@ -1,0 +1,9 @@
+{% extends "mytodolist/layout.html" %} {% block body %}
+<h1>Add Your Task</h1>
+<form action='{% url 'mytodolist:add'%}' method='POST'>
+    {% csrf_token %}
+    {{ form }}
+  <input type="submit" value="Add" />
+</form>
+<a href='{% url 'mytodolist:index' %}' >To Todo list</a>
+{% endblock %}

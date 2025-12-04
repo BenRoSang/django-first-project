@@ -1,0 +1,16 @@
+{% extends 'task/layout.html' %}
+
+{% block body %}
+    <h3>All Tasks</h3>
+    <ul>
+      {% for task in tasks %}
+      <li>{{ task }}</li>
+      {% empty %}
+      <li>No task.</li>
+      {% endfor %}
+    </ul>
+    <!-- <a href="/tasks/add">To add Task</a> -->
+    <a href="{% url 'tasks:add' %}">To add Task</a>
+
+{% endblock %}
+
